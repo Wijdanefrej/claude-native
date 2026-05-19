@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Produits Cosmetiques</title>
+  <style>
+    :root {
+      font-family: Georgia, "Times New Roman", serif;
+      background: #f7f1ea;
+      color: #20251f;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 24px;
+      background:
+        linear-gradient(135deg, rgba(233, 101, 76, 0.16), transparent 38%),
+        linear-gradient(315deg, rgba(52, 116, 93, 0.18), transparent 42%),
+        #f7f1ea;
+    }
+
+    main {
+      max-width: 800px;
+      margin: 0 auto;
+      background: #fffdfa;
+      border: 1px solid #ddcfc1;
+      border-radius: 8px;
+      padding: 30px;
+      box-shadow: 0 22px 60px rgba(49, 36, 24, 0.14);
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(28px, 4vw, 44px);
+    }
+
+    h2 {
+      margin: 0 0 16px;
+      font-size: 1.4rem;
+    }
+
+    p {
+      margin: 0 0 22px;
+      color: #5e655c;
+      line-height: 1.6;
+    }
+
+    button {
+      border: 0;
+      border-radius: 6px;
+      padding: 11px 18px;
+      background: #2f6b57;
+      color: white;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    button:hover {
+      background: #265746;
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    /* Products grid */
+    #products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 22px;
+    }
+
+    #products-grid p.empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 30px;
+      background: #18221e;
+      border-radius: 8px;
+      color: #cdddcf;
+    }
+
+    .product-card {
+      background: #18221e;
+      border: 1px solid #2e3d36;
+      border-radius: 10px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    .card-name {
+      font-size: 1rem;
+      font-weight: bold;
+      color: #fff6ea;
+    }
+
+    .card-badge {
+      display: inline-block;
+      background: #2f6b5740;
+      border: 1px solid #2f6b57;
+      color: #7ecfb0;
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 20px;
+      width: fit-content;
+    }
+
+    .card-price {
+      font-size: 1.1rem;
+      font-weight: bold;
+      color: #e9af64;
+    }
+
+    .card-desc {
+      font-size: 0.82rem;
+      color: #a8b9b0;
+      line-height: 1.5;
+      flex: 1;
+    }
+
+    .btn-retirer {
+      margin-top: 8px;
+      background: #7a1f1f;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      border-radius: 6px;
+      width: 100%;
+    }
+
+    .btn-retirer:hover {
+      background: #9b2a2a;
+    }
+
+    .status {
+      color: #cdddcf;
+      padding: 20px;
+      display: block;
+      text-align: center;
+    }
+
+    /* Divider */
+    .divider {
+      border: none;
+      border-top: 1px solid #ddcfc1;
+      margin: 30px 0;
+    }
+
+    /* Add form */
+    .add-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      font-weight: bold;
+      font-size: 0.85rem;
+      color: #2f6b57;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      padding: 10px;
+      border: 1px solid #d8c7b7;
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: 2px solid #2f6b57;
+      border-color: transparent;
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 75px;
+    }
+
+    #add-product {
+      background: #e9654c;
+      align-self: flex-start;
+      padding: 12px 24px;
+    }
+
+    #add-product:hover {
+      background: #c9513a;
+    }
+
+    #add-message {
+      font-weight: bold;
+      font-size: 0.9rem;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    #product-count {
+      color: #5e655c;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <h1>GlowUp ✨</h1>
+    <p>
+      Révélez votre beauté naturelle avec nos produits premium 🧴
+
+    </p>
+
+    <div class="top-bar">
+      <button id="load-products" type="button">Afficher les produits</button>
+      <span id="product-count"></span>
+    </div>
+
+    <div id="products-grid">
+      <p class="empty">Clique sur le bouton pour afficher la liste.</p>
+    </div>
+
+    <hr class="divider">
+
+    <div class="add-form">
+      <h2>➕ Ajouter un nouveau produit</h2>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Nom du produit</label>
+          <input type="text" id="new-nom" placeholder="Ex: Gommage Corps">
+        </div>
+        <div class="form-group">
+          <label>Catégorie</label>
+          <input type="text" id="new-categorie" placeholder="Ex: Soin du corps">
+        </div>
+        <div class="form-group">
+          <label>Prix (MAD)</label>
+          <input type="number" id="new-prix" placeholder="Ex: 150">
+        </div>
+        <div class="form-group full">
+          <label>Description</label>
+          <textarea id="new-description" placeholder="Petite description du produit..."></textarea>
+        </div>
+      </div>
+      <button id="add-product" type="button">Ajouter le produit</button>
+      <div id="add-message"></div>
+    </div>
+  </main>
+
+  <script>
+    const btnLoad = document.getElementById('load-products');
+    const grid = document.getElementById('products-grid');
+    const countEl = document.getElementById('product-count');
+    const btnAdd = document.getElementById('add-product');
+    const msgAdd = document.getElementById('add-message');
+
+    // ── Render product cards ──────────────────────────────────────
+    function renderProducts(products) {
+      if (!products || products.length === 0) {
+        grid.innerHTML = '<p class="empty">Aucun produit en stock.</p>';
+        countEl.textContent = '';
+        return;
+      }
+
+      countEl.textContent = `(${products.length} produit${products.length > 1 ? 's' : ''})`;
+
+      grid.innerHTML = products.map(p => `
+        <div class="product-card" id="card-${p.id}">
+          <div class="card-name">${p.nom}</div>
+          <span class="card-badge">${p.categorie}</span>
+          <div class="card-price">${p.prix} MAD</div>
+          <div class="card-desc">${p.description}</div>
+          <button class="btn-retirer" onclick="retirerProduit(${p.id}, this)">
+            🚫 Retirer du stock
+          </button>
+        </div>
+      `).join('');
+    }
+
+    // ── Load products ─────────────────────────────────────────────
+    async function loadProducts() {
+      btnLoad.disabled = true;
+      grid.innerHTML = '<span class="status">Chargement des produits...</span>';
+      countEl.textContent = '';
+
+      try {
+        const res = await fetch('/api/cosmetics');
+        const data = await res.json();
+        renderProducts(data.products);
+      } catch {
+        grid.innerHTML = '<p class="empty">Impossible d\'appeler le serveur Express.</p>';
+      } finally {
+        btnLoad.disabled = false;
+      }
+    }
+
+    btnLoad.addEventListener('click', loadProducts);
+
+    // ── Retirer du stock (DELETE) ─────────────────────────────────
+    async function retirerProduit(id, btn) {
+      if (!confirm('Retirer ce produit du stock ?')) return;
+
+      btn.disabled = true;
+      btn.textContent = 'Suppression...';
+
+      try {
+        const res = await fetch(`/api/cosmetics/${id}`, { method: 'DELETE' });
+        const data = await res.json();
+
+        if (data.success) {
+          const card = document.getElementById(`card-${id}`);
+          card.style.transition = 'opacity 0.3s, transform 0.3s';
+          card.style.opacity = '0';
+          card.style.transform = 'scale(0.9)';
+          setTimeout(() => {
+            card.remove();
+            // Update count
+            const remaining = grid.querySelectorAll('.product-card').length;
+            countEl.textContent = remaining > 0
+              ? `(${remaining} produit${remaining > 1 ? 's' : ''})`
+              : '';
+            if (remaining === 0) {
+              grid.innerHTML = '<p class="empty">Aucun produit en stock.</p>';
+            }
+          }, 300);
+        } else {
+          alert(data.error || 'Erreur lors de la suppression.');
+          btn.disabled = false;
+          btn.textContent = '🚫 Retirer du stock';
+        }
+      } catch {
+        alert('Impossible de joindre le serveur.');
+        btn.disabled = false;
+        btn.textContent = '🚫 Retirer du stock';
+      }
+    }
+
+    // ── Add product ───────────────────────────────────────────────
+    btnAdd.addEventListener('click', async () => {
+      const nom = document.getElementById('new-nom').value.trim();
+      const categorie = document.getElementById('new-categorie').value.trim();
+      const prix = document.getElementById('new-prix').value.trim();
+      const description = document.getElementById('new-description').value.trim();
+
+      if (!nom || !categorie || !prix || !description) {
+        msgAdd.style.color = 'red';
+        msgAdd.textContent = 'Veuillez remplir tous les champs.';
+        return;
+      }
+
+      btnAdd.disabled = true;
+      msgAdd.style.color = '#2f6b57';
+      msgAdd.textContent = 'Ajout en cours...';
+
+      try {
+        const res = await fetch('/api/cosmetics', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ nom, categorie, prix: Number(prix), description })
+        });
+        const data = await res.json();
+
+        if (data.success) {
+          msgAdd.style.color = 'green';
+          msgAdd.textContent = '✅ Produit ajouté ! La liste a été mise à jour.';
+
+          document.getElementById('new-nom').value = '';
+          document.getElementById('new-categorie').value = '';
+          document.getElementById('new-prix').value = '';
+          document.getElementById('new-description').value = '';
+
+          // Auto-reload the list
+          await loadProducts();
+        } else {
+          msgAdd.style.color = 'red';
+          msgAdd.textContent = data.error || 'Erreur lors de l\'ajout.';
+        }
+      } catch {
+        msgAdd.style.color = 'red';
+        msgAdd.textContent = 'Impossible de joindre le serveur.';
+      } finally {
+        btnAdd.disabled = false;
+      }
+    });
+  </script>
+</body>
+
+</html>

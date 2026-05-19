@@ -1,0 +1,9 @@
+services:
+  claude-express-api:
+    build: .
+    container_name: claude-express-api
+    ports:
+      - "5000:5000"
+    env_file:
+      - .env
+    restart: unless-stopped

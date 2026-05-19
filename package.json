@@ -1,0 +1,17 @@
+{
+  "name": "claude-express-api",
+  "version": "1.0.0",
+  "description": "Projet Express.js simple pour consommer l'API Claude.",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js"
+  },
+  "dependencies": {
+    "@google/generative-ai": "^0.24.1",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.18.3"
+  }
+}
