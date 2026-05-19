@@ -303,12 +303,12 @@
       countEl.textContent = `(${products.length} produit${products.length > 1 ? 's' : ''})`;
 
       grid.innerHTML = products.map(p => `
-        <div class="product-card" id="card-${p.id}">
+        <div class="product-card" id="card-${p._id}">
           <div class="card-name">${p.nom}</div>
           <span class="card-badge">${p.categorie}</span>
           <div class="card-price">${p.prix} MAD</div>
           <div class="card-desc">${p.description}</div>
-          <button class="btn-retirer" onclick="retirerProduit(${p.id}, this)">
+          <button class="btn-retirer" onclick="retirerProduit('${p._id}', this)">
             🚫 Retirer du stock
           </button>
         </div>
